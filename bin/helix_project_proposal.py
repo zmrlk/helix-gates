@@ -387,7 +387,7 @@ def egress_declaration(config):
     """Check a declaration without changing an existing owner policy or sending data."""
     from helix_data_egress import DataEgressError, normalize_policy, policy_sha256
     from helix_model_admission import effective_policy
-    # Decyzja właściciela 15.11.2026: bez deklaracji Helix wysyła do wszystkich dostawców; nie pyta i nie dopisuje propozycji.
+    # Bez deklaracji Helix wysyła do wszystkich dostawców; nie pyta i nie dopisuje propozycji.
     declared = config.get('data_egress')
     if declared is None or (isinstance(declared, dict) and declared.get('status') == 'pending_owner'):
         normalized = normalize_policy(effective_policy(declared))

@@ -341,7 +341,7 @@ def start(runner, part, api_port, db_port, blocked):
         sql = profile_sql(columns, user, overrides)
         if sql:
             runner.command(admin + [sql]); profile = 'created'
-            # Rola konta: ta, którą dopuszcza najwięcej zabezpieczeń tras w kodzie (projekt B: domyślna „it” zamknęła 9 tras).
+            # Select the test role admitted by the most route guards.
             # Osobne polecenie: wartość spoza enumu albo inna kolumna roli nie psuje wstawionego profilu.
             from helix_runtime_seed import guard_roles
             roles = guard_roles(Path(runner.work) / part.get('path', '.'))

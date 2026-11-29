@@ -139,7 +139,7 @@ class RuntimeKeycloakLoginTests(unittest.TestCase):
         self.assertNotIn('PRIVATE_CLIENT_SECRET',json.dumps(data))
 
     def test_redirect_hops_that_never_reach_the_route_handler_are_still_checked(self):
-        # Przebieg 28 na projekcie A: /auth/login odpowiada 302 do Keycloak; Playwright woła trasę tylko dla pierwszego adresu.
+
         data=self.call(scenario=dict(realRedirects=True))
         self.assertNotIn('error',data)
         self.assertEqual(data['result']['form_status'],'PASS')

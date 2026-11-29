@@ -43,7 +43,7 @@ class DeepModelEgress(unittest.TestCase):
     hunter, verifier, load = fixture.DeepBudget.hunter, fixture.DeepBudget.verifier, fixture.DeepBudget.load
 
     def test_invalid_policy_and_owner_restriction_refuse_before_sources_budget_or_cache(self):
-        # Brak polityki i propozycja czekająca na właściciela dopuszczają wszystkich (decyzja 15.11.2026); odmawia jawne ograniczenie.
+        # Brak polityki i propozycja czekająca na właściciela dopuszczają wszystkich; odmawia jawne ograniczenie.
         policies = [(dict(status='approved', allowlist=['x']), 'INVALID_POLICY'),
                     (approval(('claude',)), 'PROVIDER_NOT_ALLOWED')]
         for policy, expected in policies:

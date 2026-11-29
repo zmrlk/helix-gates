@@ -15,7 +15,7 @@ const cleanURL = value => {
 const message = error => String(error.message ?? error).slice(0, 1500);
 let config, report, browser, lockPath, lockOwned = false, interrupted = false;
 const contexts = new Set();
-// Syntetyczne odpowiedzi funkcji serwerowych (helix_function_stubs.py, projekt B): plik z HELIX_FUNCTION_STUBS.
+// Syntetyczne odpowiedzi funkcji serwerowych (helix_function_stubs.py): plik z HELIX_FUNCTION_STUBS.
 // Funkcje nie startują w kopii (wołają systemy zewnętrzne); przeglądarka odpowiada na /functions/v1/<nazwa> odpowiedzią napisaną z kodu.
 let FUNCTION_STUBS;
 function functionStubs() {

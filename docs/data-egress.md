@@ -1,6 +1,6 @@
 # Polityka wysyłki danych projektu
 
-Decyzja właściciela z 15.11.2026: bez deklaracji
+Bez deklaracji
 `data_egress` albo przy `status=pending_owner` Helix wysyła treść projektu do wszystkich dostawców ze swojej
 konfiguracji. `helix new init/audit` nie dopisuje propozycji ani pytania. Istniejący obiekt konfiguracji pozostaje
 niezmieniony; stara `allowlist` ścieżek nie jest ani zgodą, ani ograniczeniem i daje błąd do poprawienia.

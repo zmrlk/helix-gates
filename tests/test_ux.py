@@ -258,7 +258,7 @@ class NodeTimeout(unittest.TestCase):
         import json, tempfile
         from pathlib import Path
         folder = Path(tempfile.mkdtemp())
-        for pages, targets, variants, expected in ((8, 7, 0, 3600), (128, 28, 0, 6 * 128 * 28), (128, 8, 10, 6 * 128 * 28)):
+        for pages, targets, variants, expected in ((8, 7, 0, 3600), (100, 18, 0, 10800), (100, 4, 7, 10800)):
             job = folder / f'job-{pages}-{variants}.json'; job.write_text(json.dumps({'pages': [{}] * pages, 'targets': [{}] * targets, 'variants': [{}] * variants}))
             self.assertEqual(U.node_timeout(job), expected)
 
@@ -315,7 +315,7 @@ class ScreenState(unittest.TestCase):
 
 class JudgeResume(unittest.TestCase):
     def test_resume_keeps_fully_judged_devices_and_repeats_only_the_rest(self):
-        # Projekt B: limity Gemini 4 i Flash high wyczerpane w trakcie; ponowna ocena wszystkiego od zera marnuje limit.
+
         from types import SimpleNamespace
         from PIL import Image
         with tempfile.TemporaryDirectory() as d:

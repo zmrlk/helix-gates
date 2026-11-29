@@ -219,7 +219,7 @@ def analyze(repo, profile='S', sources=None, coverage=None, *, observed_at=None)
                     emit(rows, 'READ-DEAD', 'Martwa gałąź', name, raw, sum(len(s) for s in raw.splitlines(keepends=True)[:i-1]), 'Stały fałszywy warunek.', 'Usuń nieosiągalną gałąź.')
                 if re.search(r'(?<![\w.])(?:[2-9]\d{2,}|\d{4,})(?![\w.])', line) and not re.search(r'\b[A-Z][A-Z_]+\s*=', line):
                     magic.append(i)
-            # Jeden wpis na plik: na projekcie A wpis na linię dawał 16 333 z 24 134 sygnałów. Dane testów i SQL to nie stałe do nazwania.
+            # Aggregate matches per file so repeated values do not dominate the report.
             if magic and Path(name).suffix != '.sql' and not re.search(r'(?:^|/)(?:tests?|__tests__|fixtures)/|\.(?:test|spec)\.|(?:^|/)test_[^/]*\.py$|_test\.py$', name):
                 emit(rows, 'READ-MAGIC', 'Nienazwana stała', name, raw, sum(len(s) for s in raw.splitlines(keepends=True)[:magic[0]-1]),
                      f'Liczba nie wyjaśnia jednostki ani intencji. Linii z taką liczbą w pliku: {len(magic)}.', 'Nadaj stałej nazwę z jednostką.')

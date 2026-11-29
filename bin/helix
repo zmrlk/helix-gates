@@ -37,7 +37,7 @@ DEFAULT_CFG = {
         "claude-via-agy": ["claude-opus-5-5-high", "claude-sonnet-5-5-high"],
         "claude": [None],
         "grok-cli": ["grok-4.7", "grok-4.6"],
-        "gemini-flash": ["gemini-3.8-flash-low", "gemini-3.8-flash-high"],   # fast vision model (UX explorer); low: 6 s na krok, high: 34-51 s i puste odpowiedzi (pomiar 15.11)
+        "gemini-flash": ["gemini-3.8-flash-low", "gemini-3.8-flash-high"],
     },
     "visual": {"enabled": False, "start_cmd": None, "url": None, "reference_url": None,
                "reference_image": None, "viewport": [1280, 800], "actions": [], "ready_timeout_s": 60},

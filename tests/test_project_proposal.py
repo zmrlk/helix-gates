@@ -68,7 +68,7 @@ class ProjectProposalTests(unittest.TestCase):
         self.assertFalse((self.repo / 'helix.json').exists())
         config = json.loads((self.out / 'helix.proposed.json').read_text())
         self.assertEqual(config['helix_version'], VERSION)
-        # Decyzja właściciela 15.11.2026: propozycja nie dopisuje pytania o wysyłkę; obowiązuje domyślna (wszyscy dostawcy).
+        # Propozycja nie dopisuje pytania o wysyłkę; obowiązuje domyślna (wszyscy dostawcy).
         self.assertNotIn('data_egress', config)
         self.assertEqual(data['data_egress']['status'], 'DEFAULT_ALL_PROVIDERS')
         self.assertEqual(data['data_egress']['delivery'], 'NOT_SENT')

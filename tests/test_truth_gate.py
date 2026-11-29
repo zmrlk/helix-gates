@@ -111,7 +111,7 @@ class TruthGate(unittest.TestCase):
         # Admission is exercised through the real CLI. The following local
         # checker adapter is an explicit synthetic fixture for truth-gate rules,
         # not evidence of a successful manual export or model execution.
-        # Decyzja właściciela 15.11.2026: wysyłka jest dopuszczona, więc ręczny handoff Groka zapisuje zlecenie i czeka na werdykt.
+        # Wysyłka jest dopuszczona, więc ręczny handoff Groka zapisuje zlecenie i czeka na werdykt.
         pending = self.helix("truth", "check", "cp1", "--provider", "grok")
         self.assertNotEqual(pending.returncode, 0, pending.stdout + pending.stderr)
         self.assertIn("request written", pending.stdout + pending.stderr)

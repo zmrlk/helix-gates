@@ -1,9 +1,8 @@
-"""Syntetyczne odpowiedzi funkcji serwerowych (Supabase Edge Functions) dla przeglądarki w przebiegu runtime.
+"""Generate synthetic server-function responses for a browser runtime run.
 
-Projekt B: 123 funkcje nie były uruchamiane (wołają systemy zewnętrzne), więc 20 ze 128 ekranów pokazywało
-„Błąd pobierania danych”, a kolejne zera. Funkcja nie startuje; model pisze przykładową poprawną odpowiedź z kodu funkcji
-i z miejsc, w których przód aplikacji ją woła (jak dane syntetyczne tabel), a przeglądarka (ux.cjs, runtime-browser.cjs,
-ui-audit.mjs) odpowiada nią na /functions/v1/<nazwa>. Odpowiedzi trafiają do pamięci podręcznej po skrócie polecenia.
+The model uses a function and its call sites to generate an example response.
+Browser clients serve it at /functions/v1/<name>. The prompt hash identifies
+the cached response.
 """
 import hashlib
 import json
