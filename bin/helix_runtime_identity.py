@@ -419,8 +419,7 @@ def synthetic_realm(plan, material):
         return dict(name='helix-' + claim, protocol='openid-connect', protocolMapper='oidc-usermodel-property-mapper',
                     config={'user.attribute': attribute, 'claim.name': claim, 'jsonType.label': kind,
                             'access.token.claim': 'true', 'id.token.claim': 'true', 'userinfo.token.claim': 'true'})
-    # Zakres „basic” jak w domyślnym realmie Keycloak 25+: bez niego token dostępu nie ma sub ani auth_time
-    # i aplikacja sprawdzająca te pola odrzuca sesję zaraz po udanym logowaniu (projekt A, przebieg 29).
+    # Include the default Keycloak basic scope so the token carries sub and auth_time.
     basic = dict(name='basic', protocol='openid-connect', attributes={'include.in.token.scope': 'false', 'display.on.consent.screen': 'false'}, protocolMappers=[
         dict(name='sub', protocol='openid-connect', protocolMapper='oidc-sub-mapper',
              config={'access.token.claim': 'true', 'introspection.token.claim': 'true'}),

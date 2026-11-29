@@ -14,7 +14,7 @@ oczekiwany JSON akceptacji serwera. Sam status 200 nie jest takim dowodem.
 Identyfikatory `policy_cell_ids` należy wziąć z bieżącego planu tej samej
 części i tej samej roli.
 
-Poniższy przykład jest syntetyczny. Nie opisuje tras projektu A:
+Przykładowa konfiguracja tras:
 
 ```json
 {

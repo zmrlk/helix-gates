@@ -696,8 +696,7 @@ def react_router_paths(text, base=None, mounts=None):
     parametr :id jako [id]. Zwraca (adresy, liczba ścieżek względnych bez rodzica w tym pliku).
 
     base: plik jest modułem z własnymi <Routes>, zamontowanym pod `base/*` w innym pliku; w React Routerze 6 jego ścieżki
-    (także zaczynające się od „/”) są względne wobec base. Projekt B: `<Route path="/types">` w Tasks.tsx to /tasks/types,
-    a Helix sprawdzał nieistniejące /types (aplikacja przekierowała na start).
+    (także zaczynające się od „/”) są względne wobec base.
     mounts: lista, do której trafiają montowania (adres, nazwy komponentów w element) z tras `x/*` i `*`."""
     found=[];stack=[base] if base else [];unresolved=0;index=0
     def resolve(value,parent):
@@ -830,7 +829,6 @@ def plan(project, config=None):
                     for f in components.get(name,()):bases.setdefault(f,set()).add(mount)
             # Plik z własnymi <Routes>, którego nie renderuje router aplikacji (plik z BrowserRouter/RouterProvider i komponenty
             # użyte w nim) ani trasa `x/*`, ma trasy nieosiągalne: liczone jako pominięte, nie jako adresy główne
-            # (projekt B: SettingsPage.tsx z dwiema trasami, nigdzie nie montowany).
             providers=[f for f,text in scripts_.items() if re.search(r'\b(?:BrowserRouter|HashRouter|MemoryRouter|createBrowserRouter|createHashRouter|RouterProvider)\b',text)]
             roots=set(providers)
             for f in providers:
@@ -995,9 +993,9 @@ def plan(project, config=None):
                                evidence=evidence[:5],duplicates=duplicates,candidates=candidates,trial_required=True))
         selected.extend(next(c['migrations'] for c in candidates if c['strategy']==chosen))
 
-    # Jawna deklaracja właściciela wygrywa z heurystyką: projekt z migracjami zależnymi od stanu produkcji
-    # (projekt A) ma jeden plik pełnego schematu, z którego stawiają bazę jego własne testy. Ścieżki muszą być
-    # kluczami odczytanych źródeł repo, więc ścieżka bezwzględna, wyjście przez ../ i dowiązanie są odrzucane.
+    # A project can declare the complete schema it uses to build its test database.
+    # Declared paths must be keys in the repository source snapshot.
+    # Absolute paths, traversal and symbolic links are rejected.
     declared=((config.get('runtime') or {}).get('database') or {}).get('schema_files') if isinstance(config,dict) else None
     declared_items=None
     if declared is not None:
@@ -3058,7 +3056,7 @@ class Runner:
             try:self.command(psql+['-q','-c','begin; set local session_replication_role = replica; '+statement+'; commit;'],maximum=300);return None
             except Blocked as error:return str(error)[:500]
         user=((stack.get('session') or {}).get('user') or {}).get('id') or ''
-        provider=declared.get('provider') or 'gemini-flash'   # pomiar 15.11: 17 s na partię (Claude: 8 min)
+        provider=declared.get('provider') or 'gemini-flash'
         def ask(prompt):
             H,ctx=self.helix_cli()
             text,_=H.ask(ctx,provider,prompt,need_json=True,out_dir=self.out/'logs',substitute=True)
@@ -3073,8 +3071,8 @@ class Runner:
 
     def stub_functions(self,part):
         """Odpowiedzi funkcji serwerowych dla przeglądarki (helix_function_stubs): funkcje nie startują, bo wołają systemy
-        zewnętrzne, więc model pisze ich przykładową poprawną odpowiedź z kodu funkcji i miejsc wywołania. Projekt B: bez tego
-        20 ze 128 ekranów pokazywało błąd pobierania danych. Plik odpowiedzi czyta ux.cjs, runtime-browser.cjs i ui-audit.mjs."""
+        zewnętrzne. Model przygotowuje syntetyczną odpowiedź z kodu funkcji i miejsc wywołania.
+        Plik odpowiedzi czyta ux.cjs, runtime-browser.cjs i ui-audit.mjs."""
         runtime_cfg=(getattr(self,'config',None) or {}).get('runtime',{})
         declared=runtime_cfg.get('function_stubs') or {}
         if declared.get('enabled') is False or (declared.get('enabled') is None and self.executor.__class__ is not Executor):

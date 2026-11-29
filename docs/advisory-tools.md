@@ -42,5 +42,5 @@ wykonany przegląd. Brak modelu nie uruchamia zamiennika. Zużycie i koszt niezn
 pozostają null. Sugestie modelu nie otrzymują statusu confirmed ani punktów.
 
 Kalibracja tej zmiany: rzeczywiste dodatnie i ujemne kontrole trzech narzędzi
-na własnych źródłach Helixa, bez instalacji/modeli/projektu A. Testy mutacji i modelu
+na własnych źródłach Helixa. Testy mutacji i modelu
 są syntetyczne; nie stanowią wykonania aplikacji ani rzeczywistej recenzji.

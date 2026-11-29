@@ -42,7 +42,7 @@ Przykład do zewnętrznego pliku wskazanego przez `--config`:
 }
 ```
 
-To syntetyczny przykład, nie konfiguracja projektu A. Wskazana rola musi istnieć
+Przykład używa danych syntetycznych. Wskazana rola musi istnieć
 w bieżącym planie tożsamości tej części. Plan sesji wymaga identyfikatora
 powiązanego z syntetyczną tożsamością i dokładnego zbioru ról. Brak takiego
 mapowania pozostawia BLOCKED, bez dopisywania endpointu do aplikacji.

@@ -641,9 +641,4 @@ Example plan: `helix --repo /code/app tools simplicity --since HEAD~1 --out /aud
 Incremental tool example: `helix --repo /code/app tools scan squawk --since HEAD~1 --out /audits/sql`.
 [Advisory scope](docs/advisory-tools.md) · [Licenses](THIRD_PARTY_NOTICES.md).
 
-The [nine-repository check](docs/generality.md) completed seven audits and left
-two 900-second timeouts; env returned five rc0 and four INCOMPLETE results.
-It is a historical series, not a benchmark of one merged revision. .NET SDK/TFM
-recognition does not run MSBuild or discover NuGet integrations. Project guards,
-providers, synthetic data and routes belong in configuration; client names must
-never create global exceptions. [Merge evidence and open debt](docs/stage2-completion.md).
+Helix reads .NET SDK and TFM declarations from source. Project configuration supplies guard contracts, providers, synthetic data and routes. See [project-specific contracts](docs/generality.md).

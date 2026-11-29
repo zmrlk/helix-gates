@@ -285,7 +285,7 @@ class UXResources(unittest.TestCase):
         self.assertEqual(artifact['provenance']['models'], [])
 
     def test_explorer_without_model_is_not_checked_not_failed(self):
-        # Projekt B: limit Gemini skończony, 6 zadań eksploratora bez żadnego kroku raport pokazał jako „fail”.
+
         self.out.mkdir(exist_ok=True)
         config = U.cfg(self.ctx); config['explore'].update(devices=['desktop/chromium'], enabled=True)
         target = {'id': 'desktop/chromium', 'engine': 'chromium'}
