@@ -135,7 +135,7 @@ class SimplicityTests(unittest.TestCase):
     def test_plan_and_admission_do_not_call_model(self):
         caller=Mock(side_effect=AssertionError('must not call'));value=self.run_review(caller=caller)
         self.assertEqual(value['role'],self.role);self.assertEqual(value['usage']['calls'],0)
-        # Jawne ograniczenie właściciela (inny dostawca) zatrzymuje wywołanie; domyślnie model jest dopuszczony (decyzja 15.11.2026).
+        # Jawne ograniczenie właściciela (inny dostawca) zatrzymuje wywołanie; domyślnie model jest dopuszczony.
         self.ctx.cfg={'data_egress':dict(schema_version=1,status='approved',allowed_providers=['gemini'],exclude_paths=[])}
         value=self.run_review(True,caller);self.assertEqual(value['status'],'not-run');caller.assert_not_called()
     def test_exact_role_result_remains_advisory(self):

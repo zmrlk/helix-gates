@@ -1,6 +1,6 @@
 # Syntetyczne fakty AST
 
-32 własne przypadki Helixa, bez kodu projektu A. `recorded-cases.json` zachowuje źródło i znormalizowane fakty z rzeczywistego ast-grep 0.51.0. Manifest wiąże cały plik, każdy rekord ma własny hash i SHA-256 źródła.
+32 własne przypadki Helixa. `recorded-cases.json` zachowuje źródło i znormalizowane fakty z rzeczywistego ast-grep 0.51.0. Manifest wiąże cały plik, każdy rekord ma własny hash i SHA-256 źródła.
 
 Testy odtwarzają wyłącznie reguły lokalne z tych faktów. Nie uruchamiają ast-grep, modeli, kodu fixture ani sieci i nie wymagają narzędzia na komputerze. Dowód parsowania jest historyczny; pełna poprawność przepływu i brak brakujących węzłów nie są deklarowane.
 

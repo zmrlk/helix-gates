@@ -155,10 +155,9 @@ def job_for(ctx, u, out, targets, extra=None):
     return jf
 
 def node_timeout(jf):
-    """Limit skanu rośnie z pracą: 128 stron × 28 urządzeń projektu B potrzebowało ok. 80 min, a stała godzina ucięła 6 urządzeń.
-    6 s na komórkę urządzenie×strona (pomiar: ok. 1,25 s przy 3 zadaniach, do 4× wolniej przy presji zasobów), najmniej godzina."""
+    """Allow six seconds per planned page render, with a one-hour minimum."""
     job = json.loads(Path(jf).read_text())
-    # Warianty stanów (pusty, błąd API...) to kolejne przejścia stron: na projekcie B 10 wariantów × 128 stron na 2 urządzeniach.
+    # Each state variant adds two render targets.
     renders = max(1, len(job.get('targets') or [])) + 2 * len(job.get('variants') or [])
     return max(3600, 6 * len(job.get('pages') or []) * renders)
 
@@ -305,7 +304,7 @@ def explore(ctx, u, out, targets, specs, personas):
         r["dead_ends"] = [s for s in r["steps"] if s.get("ok") is False]
         succ = r["verified_success"] if r["verified_success"] is not None else r["model_success"]
         r["status"] = "fail" if not succ else ("warn" if any(f.get("severity") == "high" for f in r["friction"]) or r["dead_ends"] else "pass")
-        # Brak modelu (limit, niedostępność) to nie porażka aplikacji: zadanie jest niesprawdzone (projekt B: 6 × „fail” bez kroku).
+        # An unavailable model leaves the task unchecked.
         if str(r.get("error", "")).startswith("model:"): r["status"] = "not_checked"
         H.log(f"explore {r['status'].upper()} {r['id']} {t['id']}: {r['actions']} akcji, model_success={r['model_success']} verified={r['verified_success']}")
         cmd({"cmd": "close"}); cmd({"cmd": "quit"}); srv.wait(timeout=30)
@@ -346,9 +345,9 @@ SCREEN_STATES = ("content", "redirected", "data_error", "empty")
 
 
 def screen_state(r):
-    """Czy zrzut pokazuje treść strony. Projekt B: 53 ze 128 zrzutów to ekran startowy po przekierowaniu, błąd funkcji
-    serwerowej albo pusta strona, a sędzia oceniał je jak zwykłe strony. redirected: adres końcowy inny niż żądany;
-    data_error: odpowiedź 5xx zaplecza albo błąd 4xx zaplecza z widocznym komunikatem błędu; empty: mało tekstu i kontrolek."""
+    """Classify captures as redirected, data_error, empty or content.
+    A redirect changes the final address. A data error is a backend 5xx or a 4xx
+    with a visible error message. An empty capture has little text and few controls."""
     s = r.get("screen") or {}
     if s.get("redirected"): return "redirected"
     backend = [e for e in ((r.get("collect") or {}).get("http_errors") or []) if BACKEND.search(e)]
@@ -377,8 +376,7 @@ def judge(ctx, u, out, scan, targets):
         skipped = {name: states[name] for name, _ in every if states.get(name, "content") != "content"}
         every = [(name, shot) for name, shot in every if name not in skipped]
         size = max(1, int(jc["max_pages"] or 4)); merged = {"issues": [], "scores": {}, "summary": [], "valid": True, "_sheets": []}
-        # Wznowienie na poziomie arkusza: ocenione arkusze poprzedniej próby zostają (ich uwagi i oceny), model dostaje
-        # tylko arkusze z błędem. Projekt B: brak 1-3 arkuszy kosztował ponowną ocenę 32 arkuszy na urządzenie.
+        # Keep each completed sheet and retry only the sheets with an error.
         prior = partial.get(tid) or {}
         kept = {tuple(s["pages"]) for s in prior.get("_sheets", []) if not s.get("error") and s.get("pages")}
         if kept:

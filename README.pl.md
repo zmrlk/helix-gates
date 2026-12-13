@@ -679,9 +679,4 @@ Przykład planu: `helix --repo /code/app tools simplicity --since HEAD~1 --out /
 Przykład analizy różnicy: `helix --repo /code/app tools scan squawk --since HEAD~1 --out /audits/sql`.
 [Zakres narzędzi](docs/advisory-tools.md) · [Licencje](THIRD_PARTY_NOTICES.md).
 
-[Sprawdzian 9 repo](docs/generality.md) ukończył siedem audytów, dwa przerwano po
-900 sekundach. Env: pięć rc0 i cztery INCOMPLETE. To historyczna seria pomiarów,
-nie benchmark jednej scalonej rewizji. Rozpoznanie SDK/TFM .NET nie uruchamia
-MSBuild ani nie wykrywa integracji NuGet. Guardy, dostawcy, dane syntetyczne i trasy
-należą do konfiguracji projektu; nazwa klienta nie tworzy globalnego wyjątku.
-[Dowody scalenia i otwarty dług](docs/stage2-completion.md).
+Helix odczytuje deklaracje SDK i TFM .NET ze źródeł. Konfiguracja projektu określa guardy, dostawców, dane syntetyczne i trasy. Zobacz [kontrakty projektu](docs/generality.md).

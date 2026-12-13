@@ -13,7 +13,7 @@ from helix_project_proposal import egress_declaration
 
 class DataEgressProposal(unittest.TestCase):
     def test_missing_policy_means_all_providers_without_a_question_or_processes(self):
-        # Decyzja właściciela 15.11.2026: bez deklaracji Helix wysyła do wszystkich dostawców; propozycja niczego nie dopisuje.
+        # Bez deklaracji Helix wysyła do wszystkich dostawców; propozycja niczego nie dopisuje.
         from helix_model_admission import effective_policy
         from helix_data_egress import policy_sha256
         config = {}

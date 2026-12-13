@@ -9,7 +9,7 @@ import helix_function_stubs as F
 
 
 class FunctionStubs(unittest.TestCase):
-    # Projekt B: 20 ze 128 ekranów z błędem funkcji serwerowej (fetch_orders, fetch_metrics…), bo funkcje nie działały lokalnie.
+
     def project(self, d):
         root = Path(d)
         (root / 'src' / 'hooks').mkdir(parents=True)

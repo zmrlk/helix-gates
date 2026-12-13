@@ -164,7 +164,7 @@ class SmallRules(unittest.TestCase):
         self.assertEqual(helix_runtime.react_router_paths("[{ path: '/', children: [{ path: 'orders', element: <O/> }] }]"), ({'/'}, 1))
 
     def test_module_with_own_routes_mounted_under_splat_gets_the_parent_prefix(self):
-        # Projekt B: Tasks.tsx ma <Routes><Route path="/types">, zamontowany pod /tasks/* przez lazy(); Helix sprawdzał /types.
+
         with tempfile.TemporaryDirectory() as d:
             Path(d, 'package.json').write_text('{"name":"a","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"react":"18","react-router-dom":"6"},"devDependencies":{"vite":"5"}}')
             Path(d, 'src', 'pages', 'settings').mkdir(parents=True)

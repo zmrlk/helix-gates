@@ -132,7 +132,7 @@ def native_call_admission(ctx, provider, model, prompt, images, schema, write, o
         if lease is None:
             if getattr(ctx, '_helix_model_probe_token', None) is not None:
                 raise AdmissionError('INPUT_NOT_ADMITTED')
-            # Decyzja właściciela (15.11.2026): wywołanie z treścią projektu przechodzi dla dostawcy dopuszczonego polityką
+            # Wywołanie z treścią projektu przechodzi dla dostawcy dopuszczonego polityką
             # (domyślnie: wszyscy). Odmawia tryb --offline (wyżej) i jawne ograniczenie właściciela.
             policy_hash = authorize_provider(ctx, provider)
             return dict(schema_version=1, status='ADMITTED', kind='model_call', provider=provider, model=model,

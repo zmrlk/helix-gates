@@ -250,6 +250,6 @@ See [examples and receipt requirements](../docs/project-evidence.md).
 The source catalog includes .NET, JS/TS modules and Svelte/Vue/HTML/CSS. SDK/TFM
 declarations do not prove execution or NuGet integration support. Runtime proposals
 use the generic provider registry and project configuration; readiness and blind
-2xx do not prove provider behavior. [Adapters](../docs/runtime-adapters.md) and
-[nine-repository evidence](../docs/generality.md) retain incomplete coverage.
+2xx do not prove provider behavior. See [adapters](../docs/runtime-adapters.md) and
+[project-specific contracts](../docs/generality.md).
 Ponytail debt and simplicity remain advisory, without execution credit.

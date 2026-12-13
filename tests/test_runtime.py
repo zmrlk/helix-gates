@@ -213,7 +213,7 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(report['parts'][0]['checks']['load']['status'],'SKIPPED')
         self.assertTrue(all(0<c[3]<=300 for c in runner.executor.calls))
     def test_route_review_can_be_skipped_explicitly(self):
-        # Dokończenie pakietu UX projektu B bez ponownego 3-godzinnego przeglądu 128 tras.
+
         report=self.runner(skip=['route-review']).run();rt.validate_report(report)
         self.assertEqual((report['parts'][0]['legacy_audits']['status'],report['parts'][0]['legacy_audits']['reason']),('SKIPPED','explicit --skip'))
         with self.assertRaises(ValueError):self.runner(skip=['route-revue'])

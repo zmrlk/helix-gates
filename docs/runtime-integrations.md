@@ -81,7 +81,7 @@ Brakujące niesekretne deklaracje można uzupełnić w zewnętrznym `--config`:
 }
 ```
 
-To przykład dla syntetycznego projektu, nie konfiguracja projektu A. Sprzeczne
+Przykład używa syntetycznego projektu. Sprzeczne
 deklaracje wymagają rozstrzygnięcia; wpis w config nie ukrywa konfliktu
 w źródłach. Obsługiwany kontrakt realmu jest przypięty do Keycloak 26.8.1;
 inna zadeklarowana wersja nie zostaje po cichu zastąpiona. Przy braku deklaracji
@@ -109,9 +109,8 @@ powłoka z kartami, która pokazuje ekran w `iframe`) i zapisuje ich liczbę w p
 `frames`. Ramka obca (inny origin albo `sandbox`) pozostaje błędem pomiaru. Trasa,
 która z sesją odsyła na inny ekran, dostaje w e2e i a11y błąd z celem odesłania.
 
-Aplikacja, która wymaga istniejącego profilu w bazie (projekt A odmawia sesji
-niezatwierdzonemu kontu), dostaje go przez `runtime.adapters.synthetic_rows`:
-jawne wiersze dla adresów `helix-role-<id>@example.invalid` z planu tożsamości.
+Aplikacja, która wymaga istniejącego profilu w bazie, dostaje go przez
+`runtime.adapters.synthetic_rows`. Dodaj wiersze dla adresów `helix-role-<id>@example.invalid` z planu tożsamości.
 Wynik dotyczy jednej roli; nie zastępuje jawnej polityki ról i tras.
 
 ## Wykonanie lokalnego Keycloaka
@@ -243,7 +242,7 @@ Niewykonane fazy i przerwane tożsamości pozostają widoczne, bez punktów.
 HTTP routing przeglądarki nie stanowi izolacji sieci całego procesu aplikacji
 ani dowodu kontroli WebSocket. Zewnętrzne integracje i ich sinki mają osobny
 kontrakt. Testy offline na atrapach nie zastępują rzeczywistego smoke
-Keycloak plus Chromium ani przebiegu na projekcie A.
+Keycloak plus Chromium.
 
 Jawne oczekiwania sesji i dostępu do tras mają odrębny
 [plan polityki](runtime-identity-policy.md). Deklaracje rola/trasa, obserwacje
@@ -297,7 +296,7 @@ Gotowość oraz kontrolne
 
 Testy syntetyczne wykonują rzeczywiste helpery adaptera i odbiornika na
 atrapie transportu, bez listenerów i sieci. Potwierdzają implementację tego
-kontraktu, a nie działanie rzeczywistych wersji SDK, dostawców lub projektu A.
+kontraktu. Integrację z konkretnymi wersjami SDK i dostawców sprawdza się osobno.
 Brak historycznych obserwacji pozostaje nieznany; bieżący niewykonany plan
 nie daje punktów ani dowodu doręczenia.
 

@@ -48,8 +48,7 @@ GUARD = re.compile(r'\b(?:required|allowed)?[Rr]oles\s*=\s*\{\s*\[([^\]]*)\]')
 
 
 def guard_roles(root):
-    """Role z zabezpieczeń tras w kodzie (requiredRoles={[...]}, allowedRoles, roles): rola -> liczba zabezpieczeń, które ją
-    dopuszczają. Projekt B: model dał kontu testowemu rolę „it”, a 9 tras wymaga „manager” albo „advisor” (przekierowanie na start)."""
+    """Count how many route guards admit each role declared in the source code."""
     found = {}
     for path in project_files(root):
         try: text = path.read_text(errors='ignore')

@@ -97,7 +97,6 @@ export function auditDOM([ladder, tapMin, leadMax, space]) {
 	}
 	// rytm list: w kontenerach-kartach (promień ≥ 12) wiersze (≥ 2 dzieci, wys. ≥ 36, szer. ≥ 70 % karty) zaczynają tekst
 	// w tych samych odległościach od lewej krawędzi karty; więcej niż leadMax skupisk (±2 px) = bloker
-	// („Wymaga uwagi” z kropką 8 px obok „Spotkania” z kolumną 48 px drażniło właściciela).
 	{
 		const starts = [];
 		for (const c of document.querySelectorAll('body *')) {
@@ -135,7 +134,6 @@ export function auditDOM([ladder, tapMin, leadMax, space]) {
 				const r = [...rg.getClientRects()].find((q) => q.width > 0);
 				if (r) starts.push({ off: Math.round(r.left - cb.left), el: label(k) });
 				// kolumna wiodąca (≤ 64 px: ikona, data, kod) ma stać na osi kolumny tekstu, nie całego wiersza
-				// (właściciel: „te ikony nie są wyśrodkowane, tu znowu inne wysokości”)
 				const lead = k.firstElementChild;
 				// tylko kolumna OBOK tekstu: plakietka nad opisem (układ piętrowy na telefonie) nie jest kolumną wiodącą
 				if (lead && lead !== col && vis(lead) && rectOf(lead).width <= 64 && rectOf(lead).right <= rectOf(col).left + 1 && (lead.querySelector('svg,img') || (lead.innerText || '').trim())) {
@@ -191,7 +189,7 @@ export function auditDOM([ladder, tapMin, leadMax, space]) {
 		const l1 = luminance(blend(ink, [1, 1, 1], ia)), l2 = luminance(blend(bg, [1, 1, 1], ba));
 		return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 	};
-	// ——— wyrównanie i odstępy (właściciel: „wyrównanie, odstępy, itp., dlaczego helix tego nie wyłapuje”) ———
+	// Alignment and spacing.
 	const alpha = (c) => (c ? lum(c)?.a ?? 0 : 0);
 	// cień widoczny = kolor z alfą i choć jedna niezerowa długość (Tailwind zostawia „rgba(0,0,0,0) 0px 0px 0px 0px”)
 	const shadowVisible = (bs) =>

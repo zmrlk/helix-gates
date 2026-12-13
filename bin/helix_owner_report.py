@@ -788,8 +788,7 @@ def aggregate(repo, roots, excluded=(), generation_provenance=None):
                 artifact_record['source_reports'] = project_source_reports(data['source_reports'])
             group['artifacts'].append(artifact_record)
             preparation_only = name in {'tools-plan.json', 'tools-install.json'}
-            # helix-findings.json przeglądu bezpieczeństwa to te same zapisy co findings.json obok (bez obalonych),
-            # w formacie Helixa: liczone raz. Projekt B: 454 zamiast 240 ustaleń.
+            # Count findings once when the Helix-format copy sits beside the canonical report.
             copy = name == 'helix-findings.json' and any(d['name'] == 'findings.json' for d in docs)
             for row in ([] if preparation_only or copy else finding_rows(data, name)):
                 f = project_finding(row, artifact)
@@ -906,7 +905,7 @@ def aggregate(repo, roots, excluded=(), generation_provenance=None):
                                             'counts': numeric_fields(assessment.get('counts'), ('not-run', 'N/A', 'executed')),
                                             'blockers': [clean(x) for x in assessment.get('blockers', []) if isinstance(x, str)] if isinstance(assessment.get('blockers'), list) else [],
                                             'pending_controls': len(data.get('gaps', [])) if isinstance(data.get('gaps'), list) else None})
-            # Pakiet UX (skan urządzeń, sędzia zrzutów, eksplorator): wynik na górę raportu. Projekt B: raport go pomijał.
+            # Surface the UX scan, screenshot judge and explorer in the report summary.
             if name == 'ux-report.json':
                 cells = numeric_fields(data.get('counts'), ('pass', 'warn', 'fail'))
                 judged = {}

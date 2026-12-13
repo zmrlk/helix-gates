@@ -132,7 +132,7 @@ otwarte `nit` idą do raportu jako dług, a otwarty `blocker` albo `major` jest 
 nazwany jako niezamknięty i rozstrzyga go G4. Poprawka uwagi blokującej zrobiona po ostatniej
 rundzie dostaje jedno sprawdzenie zawężone do jej diffu; bez niego checkpoint nie jest zaliczony.
 W raporcie podaj osobno
-liczbę uwag o zachowaniu produktu oraz o testach i bramkach (`docs/g3-pomiar-2026-11-13.md`).
+liczbę uwag o zachowaniu produktu oraz o testach i bramkach.
 G4: człowiek akceptuje wynik. Feedback mechaniczny przenieś do testu/reguły,
 ocenny do instrukcji w zatwierdzonym zakresie; prywatna pamięć wyłącznie na jawną prośbę.
 Nie podpisuj automatycznie wzorców ani zgód. Audyt nigdy nie tworzy wzorca.
@@ -141,9 +141,11 @@ Raport checkpointu: `G0 prawda | G1 zachowanie + waga trasy baza→teraz | G2 li
 zrzutów/pomiarów, PNG i niezależna ocena | G3 dwa werdykty i rundy | G4 czeka/zgoda`.
 Każdy wynik z komendą i dowodem z bieżącego przebiegu, plus drobne uwagi i świadomy dług.
 
+Po każdym checkpoincie zaktualizuj opis zgłoszenia i PR. Podaj aktualny zakres, wynik próby i decyzje wymagane do odbioru. Przed przekazaniem sprawdź, czy opis uwzględnia ostatnią zmianę stanu.
+
 ## Zmiany
 
-- 2026-11-14: runtime na macOS pod izolacją przechodzi pełną ścieżkę na projekcie A (przeglądarka, e2e, a11y, Lighthouse, PDF, logowanie w lokalnym Keycloak); ekrany chronione ogląda sesja roli z `runtime.keycloak.parts.<część>.screen_role` (decyzja właściciela, domyślnie wyłączone), opis: `docs/runtime-integrations.md`.
+- 2026-11-14: ekran chroniony można sprawdzić z sesją roli wskazanej przez `runtime.keycloak.parts.<część>.screen_role`. Szczegóły w `docs/runtime-integrations.md`.
 - 2026-11-14: recenzent UI `review_ui` na przypiętych wytycznych interfejsu Vercela (MIT, `vendor/web-interface-guidelines/4ecfb9f`); z zakładek właściciela.
-- 2026-11-13: G3 prowadzone ręcznie dostaje reguły silnika (skala, próg blokowania, zakres rundy 2, limit rund); powód: pomiar na projekcie C, `docs/g3-pomiar-2026-11-13.md`.
+- 2026-11-13: G3 prowadzone ręcznie stosuje progi i limit rund silnika.
 - 2026-11-02: podział na rdzeń + `references/` (treść bez zmian, przeniesiona); `name` = katalog `helix` (specyfikacja Agent Skills); opis przepisany pod wyzwalanie. Pin `helix_version` bez zmian.

@@ -49,7 +49,7 @@ class DeepJobs(unittest.TestCase):
         self.assertFalse(hasattr(self.ctx, '_deep_deadline'))
 
     def test_resume_accepts_a_different_job_count_and_verifier_slot_goes_to_first_finished(self):
-        # Projekt B: 240 podejrzeń po ok. 5 min; liczba zadań nie zmienia treści przeglądu, a wolne miejsce nie czeka na najstarsze.
+
         slow_started, release = threading.Event(), threading.Event(); order = []
         def hunt(ctx, model, prompt, *args, **kwargs):
             return json.dumps(dict(architecture_md='fixture', coverage_ledger=self.covered(),

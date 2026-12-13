@@ -34,7 +34,7 @@ class OwnerReport(unittest.TestCase):
             return owner.aggregate(self.repo, [self.evidence])
 
     def test_attention_section_is_readable_for_many_route_audits(self):
-        # Przebieg projektu B: 130 tras dawało 260 linii tej samej uwagi, a audit.json trasy liczył się jako brak rejestru długu.
+
         for n in range(3):
             self.write(f'runtime/visual/1/{n}/audit.json', {'url': f'http://127.0.0.1/r{n}', 'runs': [], 'summary': {'status': 'failed'}})
         self.write('deep/findings.json', [{'id': 'R', 'severity': 'high', 'file': 'src/a.ts', 'line': 1, 'title': 'T', 'verdict': 'needs_validation'}])
@@ -157,7 +157,7 @@ class OwnerReport(unittest.TestCase):
         self.assertNotIn('PRIVATE PAYLOAD', json.dumps(group))
 
     def test_mapped_deep_findings_with_other_ids_are_not_added_twice(self):
-        # Projekt B: helix-findings.json ma inne id i miejsca niż findings.json obok, więc raport liczył 454 zamiast 240.
+
         self.write('deep/findings.json', [{'fingerprint': 'pg:a', 'title': 'A', 'evidence': [{'file': 'm.sql', 'line': 3}], 'verdict': 'needs_validation'},
                                           {'fingerprint': 'pg:b', 'title': 'B', 'evidence': [{'file': 'n.sql', 'line': 9}], 'verdict': 'rejected'}])
         self.write('deep/helix-findings.json', [{'id': 'helix:pg:a', 'title': 'A', 'file': 'supabase/m.sql', 'line': 17,
@@ -166,7 +166,7 @@ class OwnerReport(unittest.TestCase):
         self.assertEqual(group['counts']['verification'], {'needs_validation': 1, 'rejected': 1})
 
     def test_ux_report_is_listed_with_cells_and_judge_issues(self):
-        # Projekt B: raport dla właściciela nie czytał ux-report.json, więc wynik sędziego i skanu urządzeń znikał.
+
         self.write('ux/1/report/ux-report.json', {'pass': False, 'blocking': 3, 'run_status': 'partial', 'targets': [{}, {}], 'pages': ['a', 'b', 'c'],
                                                    'counts': {'pass': 1, 'warn': 2, 'fail': 3},
                                                    'judge_issues': [{'severity': 'high'}, {'severity': 'high'}, {'severity': 'low'}],

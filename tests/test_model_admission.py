@@ -50,7 +50,7 @@ class ModelAdmission(unittest.TestCase):
         self.assertEqual(self.ctx.cfg, original)
 
     def test_missing_pending_invalid_and_disallowed_actual_provider_precede_transport(self):
-        # Decyzja właściciela 15.11.2026: brak polityki albo propozycja czekająca na właściciela = wszyscy dostawcy.
+        # Brak polityki albo propozycja czekająca na właściciela = wszyscy dostawcy.
         for policy in (None, {'status': 'pending_owner'}):
             self.ctx.cfg['data_egress'] = policy
             with self.subTest(policy=policy), patch('os.open', side_effect=AssertionError('file inspected')):

@@ -24,7 +24,7 @@ function bounded(work,ms){let timer;return Promise.race([work,new Promise((_,rej
  const screenRole=process.env.HELIX_RUNTIME_SCREEN_ROLE,screenFile=process.env.HELIX_RUNTIME_SCREEN_SESSION;let screenState=null;
  // e2e samo tworzy sesję roli z Keycloaka; gdy roli nie ma, a sesję dał scenariusz logowania właściciela, e2e też ją czyta
  if(screenFile&&(mode!=='e2e'||!screenRole)&&fs.existsSync(screenFile))screenState=JSON.parse(fs.readFileSync(screenFile,'utf8'));
-// Syntetyczne odpowiedzi funkcji serwerowych (helix_function_stubs.py, projekt B): plik z HELIX_FUNCTION_STUBS.
+// Syntetyczne odpowiedzi funkcji serwerowych (helix_function_stubs.py): plik z HELIX_FUNCTION_STUBS.
 // Funkcje nie startują w kopii (wołają systemy zewnętrzne); przeglądarka odpowiada na /functions/v1/<nazwa> odpowiedzią napisaną z kodu.
 let FUNCTION_STUBS;
 function functionStubs() {

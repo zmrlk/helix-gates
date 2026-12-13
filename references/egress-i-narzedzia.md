@@ -4,7 +4,7 @@ Wydzielone z `SKILL.md` 2.11.2026 bez zmiany treści (rdzeń skilla musi mieści
 
 ### Deklaracja wysyłki danych
 
-Decyzja właściciela z 15.11.2026: bez deklaracji
+Bez deklaracji
 `data_egress` albo przy `status=pending_owner` Helix wysyła treść projektu do wszystkich dostawców
 ze swojej konfiguracji i nie pyta o zgodę. `helix new` nie dopisuje pytania o wysyłkę.
 Jawnie zatwierdzona deklaracja właściciela (`status=approved`, `allowed_providers`) ogranicza dostawców:

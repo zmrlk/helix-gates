@@ -13,7 +13,7 @@ import helix_security_deep as D
 
 
 class GuardRoles(unittest.TestCase):
-    # Projekt B: konto testowe dostało rolę „it”, a 9 tras wymaga „manager” albo „advisor” (przekierowanie na start).
+
     def test_role_admitted_by_most_route_guards_goes_to_the_test_user(self):
         with tempfile.TemporaryDirectory() as d:
             Path(d, 'src').mkdir()
@@ -103,7 +103,7 @@ class SyntheticData(unittest.TestCase):
 
 class ToolState(unittest.TestCase):
     def test_memsearch_written_by_model_sessions_is_not_project_source(self):
-        # Hak memsearch sesji Codexa i Groka zapisał .memsearch/ w kopii projektu B i zmienił źródła przeglądu.
+
         import subprocess
         import helix_source_coverage as C
         repo = Path(tempfile.mkdtemp())

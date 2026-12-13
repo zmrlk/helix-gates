@@ -59,7 +59,6 @@ zatwierdzonymi pinami (dziś macOS arm64; Ubuntu po zebraniu pinów Linux).
 - `pro-evidence.json`, rezerwacje ID i bramki modułów AI/ręcznych. Testy i CI bez wykonania dają tylko przygotowanie; receipts wiążą SHA, źródła i log.
 
 ## Ogólność
-- Sprawdzian 9 repo: env 5 rc0 / 4 INCOMPLETE, audit 7 ukończonych / 2 timeouty po 900 s. To seria pomiarów, nie jeden benchmark scalonego HEAD.
 - Poprawki wspólnej polityki źródeł, kosztów analizy i importów. NuGet, parser wersji bazy, pełne SDK/kontenery i odbiór runtime projektów pozostają długiem. Szczegóły: [stan etapu 2](docs/stage2-completion.md).
 
 # 0.9.2-beta — 2026-10-25
@@ -145,7 +144,7 @@ zatwierdzonymi pinami (dziś macOS arm64; Ubuntu po zebraniu pinów Linux).
 
 - Scalenie audytu terenowego z masterem 0.9.1: jeden raport właściciela zachowuje agregację artefaktów, plan luk, wagi, decyzje i dowody ciągłości.
 - Ledger zachowuje wymagania obu strumieni: historyczne W z mastera i terenowe X, bez kolizji identyfikatorów; nowa kolejka runtime i prostoty pozostaje jawnym długiem.
-- Zachowane zewnętrzne config/offline, detektory projektu A, consistency i tryby deep oraz nowe raporty kontrolek runtime; regresje merge i pełna bramka offline przed commitem.
+- Obsługa konfiguracji zewnętrznej, trybu offline, kontroli spójności i raportów runtime.
 - Naprawy przerwanego raportu runtime i porównania ścieżek kopii mutacji na macOS. Wykonanie aplikacji i niezależna recenzja modeli pozostają osobnym dowodem.
 
 # 0.9.1-beta — 2026-10-25

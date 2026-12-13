@@ -1,8 +1,6 @@
 # Lista pokrycia jakości: „o czym zapominamy”
 
 Duża aplikacja B2B (panel klienta + panel admina, role, ERP, płatności, e-maile i XLSX) na komputer, tablet i telefon.
-Źródło: rada modeli 24.10.2026 (Codex 65 pozycji, Gemini 57, Grok 77), scalone i odduplikowane przez Helixa.
-Surowe odpowiedzi: `examples/coverage-council/`.
 
 Kolumny: **Jak** = auto (skrypt/test) · model (ocena modelu) · ręcznie (człowiek, prawdziwe urządzenie, prawnik).
 **Helix** = sygnał, który Helix sam sprawdza (`ux:*` z `helix ux`, `gate:*` z bramek). `-` = Helix tego nie sprawdza.
